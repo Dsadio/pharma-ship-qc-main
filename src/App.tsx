@@ -13,32 +13,35 @@ import Reglementation from "./pages/Reglementation";
 import Certifications from "./pages/Certifications";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
+import ClientOnly from "@/components/ClientOnly";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <AuthProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/new-order" element={<NewOrder />} />
-            <Route path="/pharmacies" element={<Pharmacies />} />
-            <Route path="/suivi" element={<Suivi />} />
-            <Route path="/reglementation" element={<Reglementation />} />
-            <Route path="/certifications" element={<Certifications />} />
-            <Route path="/legal" element={<Legal />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </AuthProvider>
-  </QueryClientProvider>
+  <ClientOnly>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/auth" element={<Auth />} />
+              <Route path="/new-order" element={<NewOrder />} />
+              <Route path="/pharmacies" element={<Pharmacies />} />
+              <Route path="/suivi" element={<Suivi />} />
+              <Route path="/reglementation" element={<Reglementation />} />
+              <Route path="/certifications" element={<Certifications />} />
+              <Route path="/legal" element={<Legal />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </AuthProvider>
+    </QueryClientProvider>
+  </ClientOnly>
 );
 
 export default App;
